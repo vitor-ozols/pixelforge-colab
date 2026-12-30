@@ -47,6 +47,17 @@ Use a vista aprovada como `--ref` e peca uma direcao por vez, com `--seeds 1,2`:
 `$SP stills sprites/direcoes S.png SE.png ... --names S,SE,E,NE,N,NW,W,SW`.
 Confira detalhes assimetricos (ombreira, espada, mochila): o modelo as vezes troca o lado, e diagonais podem sair como perfil puro.
 
+## Arte para um jogo inteiro
+
+- Aprove o personagem primeiro; objetos e cenarios seguem o traco dele. Repita a mesma frase de estilo em todos os prompts.
+- Gere todas as imagens num lote e so depois os videos. Para muitos pedidos, monte a lista em Python e chame `pf.submit(jobs, arquivos)`.
+- Cenario e textura: `image --raw --size 1152x640`, descrevendo estilo e "no characters, no road".
+- Objetos rosa, roxos ou lilas: `--raw` com fundo verde ou azul liso; no magenta eles somem no recorte.
+- Reduza cada objeto ao tamanho exato em que aparece na tela. Misturar tamanhos de pixel e o que mais estraga o visual.
+- Reacoes de rosto (olhar para tras, raiva): se o video entortar as pernas, use o corpo da corrida e troque so a cabeca.
+- Personagem visto de costas: escreva "We only see the back of the head, never the face".
+- Teste dentro do jogo e grave uma partida: defeitos como objeto flutuando so aparecem ali.
+
 ## Custos e limites
 
 - Exige Colab Pro para a RAM alta da T4. O saldo cai enquanto a VM existe, mesmo parada: rode `down`.
